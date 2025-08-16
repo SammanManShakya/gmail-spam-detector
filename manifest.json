@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Gmail Spam Checker (Naive Bayes)",
+  "version": "1.0.2",
+  "description": "Classifies opened Gmail messages as spam or not spam and shows a top-right overlay badge.",
+  "action": { "default_title": "Gmail Spam Checker" },
+  "icons": { "128": "icons/icon128.png" },
+  "host_permissions": ["https://mail.google.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["model/model.json"],
+      "matches": ["https://mail.google.com/*"]
+    }
+  ]
+}
